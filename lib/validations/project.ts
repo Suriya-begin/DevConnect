@@ -8,9 +8,11 @@ export const createProjectSchema = z.object({
   status:       z.enum(['active', 'recruiting', 'archived'])
                  .default('recruiting'),
   visibility:   z.enum(['public', 'private']).default('public'),
-  techStack:    z.array(z.string()).min(1, 'Add at least one tech'),
+  techStack:    z.array(z.string()).optional().default([]),
   repositoryUrl:z.string().url().optional().or(z.literal('')),
-  maxMembers:   z.number().min(2).max(20).default(5),
+  maxMembers:   z.coerce.number().min(2).max(20).default(5),
 });
 
-export type CreateProjectInput = z.infer<typeof createProjectSchema>;
+// For forms, we want the "input" type (fields may be omitted when defaults exist).
+export type CreateProjectInput = z.input<typeof createProjectSchema>;
+export type CreateProjectData = z.output<typeof createProjectSchema>;

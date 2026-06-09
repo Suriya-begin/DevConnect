@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-dc-accent: var(--dc-accent);
+  --color-dc-blue: var(--dc-blue);
+  --color-dc-violet: var(--dc-violet);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #18181b;
+  --radius: 0.75rem;
+
+  /* DevConnect Specifics */
+  --dc-accent: #6366f1; /* Electric Indigo */
+  --dc-blue: #3b82f6;
+  --dc-violet: #8b5cf6;
+  --dc-glass-bg: rgba(255, 255, 255, 0.7);
+  --dc-glass-border: rgba(0, 0, 0, 0.05);
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #e4e4e7; /* Zinc-200 */
+  --card: #09090b;
+  --card-foreground: #e4e4e7;
+  --popover: #09090b;
+  --popover-foreground: #e4e4e7;
+  --primary: #6366f1; /* Indigo */
+  --primary-foreground: #ffffff;
+  --secondary: #18181b;
+  --secondary-foreground: #e4e4e7;
+  --muted: #18181b;
+  --muted-foreground: #71717a; /* Zinc-500: more subtle */
+  --accent: #18181b;
+  --accent-foreground: #e4e4e7;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #00f5a0;
+
+  /* DevConnect Specifics Dark */
+  --dc-glass-bg: rgba(9, 9, 11, 0.8);
+  --dc-glass-border: rgba(255, 255, 255, 0.05);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Background effects */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(0, 245, 160, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.dark body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Premium Components */
+@utility dc-glass {
+  background: var(--dc-glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--dc-glass-border);
+}
+
+@utility dc-card {
+  @apply rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm transition-all duration-300;
+}
+
+.dc-card:hover {
+  @apply -translate-y-1 border-[var(--primary)]/20 shadow-md;
+}
+
+@utility dc-btn {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition-all active:scale-95 disabled:opacity-50;
+}
+
+@utility dc-btn-primary {
+  @apply dc-btn bg-[var(--foreground)] text-[var(--background)] hover:opacity-90;
+}
+
+@utility dc-btn-accent {
+  @apply dc-btn bg-[var(--dc-accent)] text-white hover:shadow-[0_0_20px_rgba(99,102,241,0.3)];
+}
+
+@utility dc-btn-ghost {
+  @apply dc-btn hover:bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)];
+}
+
+@utility dc-badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold border;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--muted-foreground)]/20 rounded-full hover:bg-[var(--muted-foreground)]/40;
+}
+
+/* Animation Utilities */
+.animate-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+
+/* Loading State Animations */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink {
+  from, to { border-color: transparent }
+  50% { border-color: var(--dc-accent) }
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%) }
+  100% { transform: translateX(200%) }
+}
+
+.animate-typing {
+  animation: typing 2s steps(20) infinite, blink 0.75s step-end infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+

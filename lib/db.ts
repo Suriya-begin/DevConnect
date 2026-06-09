@@ -1,12 +1,17 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
-const connectionString = process.env.DATABASE_URL;
+let connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
   throw new Error(
     "DATABASE_URL is missing. Set it in .env.local to a Postgres connection string.",
   );
+}
+
+// Fix for pg SSL warning: replace sslmode=require with sslmode=verify-full
+if (connectionString.includes("sslmode=require")) {
+  connectionString = connectionString.replace("sslmode=require", "sslmode=verify-full");
 }
 
 if (!/^postgres(ql)?:\/\//i.test(connectionString)) {
